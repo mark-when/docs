@@ -343,7 +343,7 @@ export default defineConfig({
         items: [
           {
             text: "Github",
-            link: "https://github.com/mark-when/markwhen",
+            link: "https://github.com/mark-when/antemeridiem",
           },
           {
             text: "Example timeline",

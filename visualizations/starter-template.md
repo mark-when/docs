@@ -11,7 +11,7 @@ To use this repo, start by cloning it, installing dependencies, and running the 
 > npm run dev
 ```
 
-Then clone and run the [hosting app](https://github.com/mark-when/markwhen) or go to [markwhen.com](https://markwhen.com) and add the new view:
+Then clone and run the [hosting app](https://github.com/mark-when/antemeridiem) or go to [markwhen.com](https://markwhen.com) and add the new view:
 
 ![](/images/settings.png)
 ![](/images/settings2.png)

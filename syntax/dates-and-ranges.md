@@ -145,6 +145,31 @@ dateFormat:
 
 `fromFormat`, `toFormat`, and object `format` values use [Luxon format tokens](https://moment.github.io/luxon/#/formatting?id=table-of-tokens). Use `iso` as the format for ISO date/time captures.
 
+### Editing Custom Dates from the Timeline
+
+Moving or resizing an event preserves its custom format when the edited range can be expressed by that format. Full-match date formats and direct date captures, such as `from: '$1'` or `from: { group: 1, format: yyyy_MM_dd }`, can be updated automatically.
+
+When a rule rearranges captures or constructs dates from several pieces, add an `output` template:
+
+```mw
+---
+dateFormat:
+  - pattern: '^week (\d{2})/(\d{4})$'
+    from: '$2-W$1'
+    fromFormat: "kkkk-'W'WW"
+    duration: 1 week
+    output:
+      template: 'week {from}'
+      fromFormat: WW/kkkk
+---
+
+week 03/2026: Third week
+```
+
+`template` substitutes `{from}` and `{to}`. `output.fromFormat` and `output.toFormat` use Luxon tokens and default to the corresponding input format. For example, a range rule can use `template: '{from} - {to}'`. End dates written at day, week, month or year precision remain inclusive.
+
+Every generated expression is parsed again to check that it represents the edited range exactly. If the original rule cannot express a resize, the editor tries other custom rules and then built-in syntax. With `priority: only`, the result must still match a custom rule. If no supported expression represents the range, the document is left unchanged. For example, a rule with a fixed two-day duration can represent moves, but resizing it requires another rule that supports ranges.
+
 ## Relative Dates
 
 If you have events that are based off of, or relative to, other events, you can describe their relationship to get the range you want.
