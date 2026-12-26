@@ -8,15 +8,17 @@ description: Hello, world!
 #Travel: blue
 #Education: #ab5
 
-# Travel #Travel
+section Travel #Travel
 
 Jan 2019: The Bahamas [Bahamas](location) #Travel
 
-# Other stuff
+endSection
+section Other stuff
 style: section
 
 August 2020 - now: Getting my degree #Education
 
+endSection
 `);
 const parsed = computed(() => parse(text.value));
 const textOutput = computed(() => JSON.stringify(parsed.value, null, 2));

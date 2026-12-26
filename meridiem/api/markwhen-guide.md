@@ -14,7 +14,7 @@ title: Project plan
 timezone: America/New_York
 ---
 
-# Planning
+section Planning
 
 2026-10-14: Project kickoff #milestone
 Discuss goals and responsibilities.
@@ -23,12 +23,14 @@ Discuss goals and responsibilities.
 - [ ] Review proposals
 - [ ] Record decisions
 
-## Implementation
+section Implementation
 
 2026-10-19: Begin implementation
+endSection
+endSection
 ```
 
-The optional YAML header contains metadata such as title and timezone. Delimit it with `---`. Sections use Markdown headings (`#` through `######`); a heading of the same or higher level closes the previous section. Tags such as `#milestone` label events. Event descriptions can contain Markdown, including checklists and links.
+The optional YAML header contains metadata such as title and timezone. Delimit it with `---`. Open each section with `section Title`. Put `endSection` on a line by itself to close the innermost section. Markdown headings such as `# Notes` stay in the event description. Tags such as `#milestone` label events. Event descriptions can contain Markdown, including checklists and links.
 
 ## Markdown documents
 

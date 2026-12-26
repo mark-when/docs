@@ -5,20 +5,20 @@ const expo = [
   [[0, 7], '<a href="/syntax/header">Header</a>'],
   [[13, 15], '<a href="/syntax/events">Events</a>'],
   [[15, 20], '<a href="/syntax/event-descriptions">Event description</a>'],
-  [[23, 24], '<a href="/syntax/sections">Section header</a>'],
-  [[28, 29], 'Comment'],
-  [[30, 32], '<a href="/syntax/properties">Event properties</a>']
+  [[24, 25], '<a href="/syntax/sections">Section header</a>'],
+  [[29, 30], 'Comment'],
+  [[31, 33], '<a href="/syntax/properties">Event properties</a>']
 ]
 
 </script>
 
 # Syntax
 
-The example here is indented but indentation is optional. That being said, if you do indent like the below example, a monospaced font is recommended.
+This example uses indentation to show the nested sections. Only the opening and closing lines determine which events belong to each section.
 
 <Exposition :expo="expo">
 
-```mw{1-7,14-16,16-20,24,29,31,32}
+```mw{1-7,14-16,16-20,25,30,32,33}
 ---
 title: Project plan
 
@@ -27,9 +27,9 @@ title: Project plan
 timezone: America/New_York
 ---
 
-# All Projects
+section All Projects
 
-  ## Project 1 #Project1
+  section Project 1 #Project1
 
     // Supports ISO8601
     2025-01/2025-03: Sub task #John
@@ -41,22 +41,25 @@ timezone: America/New_York
       - [ ] This one is extra
 
     2025-07: Yearly planning
+  endSection
 
-## Project 2 #Project2
+  section Project 2 #Project2
 
-  2025-04/4 months: Larger sub task #Danielle
-    contact: imeal@example.com
+    2025-04/4 months: Larger sub task #Danielle
+      contact: imeal@example.com
 
-  // Supports American date formats
-  03/2025 - 1 year: Longer ongoing task #Michelle
-    assignees: [Michelle, Johnathan]
-    location: "123 Main Street, Kansas City, MO"
+    // Supports American date formats
+    03/2025 - 1 year: Longer ongoing task #Michelle
+      assignees: [Michelle, Johnathan]
+      location: "123 Main Street, Kansas City, MO"
 
-    - [x] Sub task 1
-    - [x] Sub task 2
-    - [ ] Sub task 3
-    - [ ] Sub task 4
-    - [ ] so many checkboxes omg
+      - [x] Sub task 1
+      - [x] Sub task 2
+      - [ ] Sub task 3
+      - [ ] Sub task 4
+      - [ ] so many checkboxes omg
+  endSection
+endSection
 ```
 
 </Exposition>
@@ -65,6 +68,7 @@ timezone: America/New_York
 
 | Item                                                                                                       | Syntax                                                                                  | Example                                                                                                                     |
 | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [Section](/syntax/sections) | `section [title]` … `endSection` | `section Project 1 #work` |
 | [Event](/syntax/events)                                                                                    | `[DateRange\|EDTFDateRange]:[EventDescription]`                                         | `08/2015-05/2017: CS degree #Education`                                                                                     |
 | [EDTFDateRange](/syntax/dates-and-ranges)                                                                  | `[EDTFDate\|RelativeDate\|now][/EDTFDate\|RelativeDate\|now]`                           | `2004-02-01/2005`, `2005/2006-02`, `2005/now`, `2018/6 months`                                                              |
 | [EDTFDate](/syntax/dates-and-ranges#edtf-date)                                                             | `YYYY(-MM(-DD)?)?`                                                                      | `2000-06-01`, `1892`, `1492-01`                                                                                             |

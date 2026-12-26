@@ -21,11 +21,12 @@ timezone: America/New_York
 
 2020: Mostly uneventful year #covid
 
-# Year abroad #london
+section Year abroad #london
 
 2023-06-01: the king was coronated
   timezone: Europe/London
 ...
+endSection
 ```
 
 This way, any event that isn't otherwise explicitly given a zone, like `2023-06-01: the king was coronated` is, will be in the `America/New_York` zone.

@@ -1,6 +1,6 @@
 # Event Descriptions
 
-An event description is everything after the date range of the event, **up to the next event**. Event descriptions can span multiple lines. For `12/2012: End of the world`, the event description is just `End of the world`. For the following event:
+An event description continues until the next event, a [section boundary](/syntax/sections), or the end of the document. Markdown headings such as `# Notes` stay in the description. Event descriptions can span multiple lines. For `12/2012: End of the world`, the event description is just `End of the world`. For the following event:
 
 ```mw
 1961: Year after 1960

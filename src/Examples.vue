@@ -12,15 +12,17 @@ const ex = reactive<Record<string, string>>({
 Dec 1 2025: Supports multiple date formats
 And longer descriptions
 `,
-  Sections: `# Part one
+  Sections: `section Part one
 
 2024-12-24: Christmas Eve
 2024-12-25: Christmas
 
-# Part two
+endSection
+section Part two
 
 2024-12-31: New Year's Eve
 2025-01-01: New Year's Day
+endSection
 `,
   Tags: `2025-01-01: New Year's Day #holiday
 
@@ -63,11 +65,12 @@ week 15/2026: Launch support window`,
 description: Things to do on vacation
 
 2025-08-14 / 1 week: Have a good time`,
-  Properties: `# Reunion Activities
+  Properties: `section Reunion Activities
 leader: Jane Smith
 
 2025-09-09: Video call
 attendees: [sarah@example.com, igor@example.com]
+endSection
 `,
 });
 

@@ -440,10 +440,11 @@ timeline:
 
 now / 1 day: Hello, world!
 
-# My Section
+section My Section
 
 now / 2 days: First event in section
 3 days / 2 days: Second event in section
+endSection
 ```
 
 </Te>
@@ -469,10 +470,11 @@ timeline:
 
 now / 1 day: Hello, world!
 
-# My Section
+section My Section
 
 now / 2 days: First event in section
 3d / 2 days: Second event in section
+endSection
 ```
 
 </Te>
@@ -506,10 +508,11 @@ timeline:
 
 now / 1 day: Hello, world!
 
-# My Section
+section My Section
 
 now / 2 days: First event in section
 3d / 2 days: Second event in section
+endSection
 ```
 
 </Te>
@@ -543,10 +546,11 @@ timeline:
 
 now / 1 day: Hello, world!
 
-# My Section
+section My Section
 
 now / 2 days: First event in section
 3d / 2 days: Second event in section
+endSection
 ```
 
 </Te>
@@ -579,15 +583,17 @@ timeline:
 
 now / 1 day: Hello, world!
 
-# Team Alpha
+section Team Alpha
 
 now / 2 days: Research phase
 3d / 3 days: Development
 
-# Team Beta
+endSection
+section Team Beta
 
 1d / 4 days: Design mockups
 6d / 5 days: Implementation
+endSection
 ```
 
 </Te>

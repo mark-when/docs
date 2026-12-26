@@ -1,50 +1,50 @@
 # Sections
 
-Events can be organized into sections using markdown-style headers. Use `#` through `######` (1-6 hash marks) to create sections at different nesting levels.
-
-Sections automatically close when:
-- A section of the same or higher level (fewer or equal `#` marks) is encountered
-- The end of the document/page is reached
-
-For example,
-
-```mw{1,7,12,16}
-# The 90s
-
-1991: Desert Storm
-1994: Friends premiered
-05/14/1998: Series finale of Seinfeld
-
-## The 2000s
-
-03/2005: Premiere of The Office (US)
-
-// The 2000s section auto-closes when The 2010s starts
-## The 2010s
-
-2020: Pandemic
-
-
-// This starts a new top-level section
-# Other Events
-
-2022: Other things happen
-...
-```
-
-The number of `#` marks determines the nesting level - `#` is the outermost level, `##` is nested inside `#`, and so on up to `######`.
-
-## Sections vs Groups
-
-By default, sections are rendered as "groups" - collapsible containers for events. You can change the visual style using the `style` property:
+Write `section` followed by an optional title. Put `endSection` on its own line to close the innermost section. The keywords are case-sensitive. Indentation is optional.
 
 ```mw
-# My Section
-style: section
+section Family
+  section Babysitting #home
+  2027-01-08 17:00 / 21:00: Dinner out
+    sitter: Grandma
 
-2024: Event in section-styled container
+  # Bedtime
+  - Choose two books
+  - Lights out at eight
+  endSection
+
+  2027-01-10: Family reunion
+endSection
+
+2027-01-12: Dentist appointment
 ```
 
-When `style: section` is set, the section extends to the full width of the timeline:
+Here, the bedtime heading and checklist belong to the dinner event. The reunion belongs to Family, and the dentist appointment sits outside both sections. A tag like `#home` still labels its section.
 
-Read more about how sections are handled by the [parser](/parser).
+If you leave out a closing line, the section extends to the end of the document and the parser reports a warning. A stray `endSection` also produces a warning.
+
+## Presentation
+
+Place [properties](/syntax/properties) directly below the opening line. The default `style: group` creates a collapsible group. The parser reports `expanded: false` as a request to start collapsed. Use `style: section` for a full-width section in the timeline.
+
+```mw
+section Launch
+style: group
+expanded: false
+timezone: America/New_York
+
+2027-04-15 09:00: Review
+endSection
+```
+
+## Migrating heading-based documents
+
+Starting with parser 2.0, Markdown headings in an event stay in its description. Replace each structural heading with `section Title` and close it with `endSection` before a sibling or parent section begins.
+
+The parser package includes a converter. With the package installed, run the following command using a **different output file**.
+
+```sh
+npx --no-install markwhen-convert-sections old.mw > converted.mw
+```
+
+Review the result before replacing the original. The converter treats every heading from `#` through `######` outside fenced YAML as a section, including any you intended as prose. It stops if it encounters explicit section markers.
