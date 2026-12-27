@@ -1,28 +1,20 @@
 # `mw` CLI
 
-`mw` is the Markwhen command line interface.
+`mw` is the Markwhen command line interface. **Ante Meridiem** and **Meridiem** include it starting with desktop version 1.0.38.
 
-## Desktop version 1.0.37 and earlier
-
-These releases don’t include the bundled CLI. You can install the [standalone npm package](https://github.com/mark-when/mw#usage) and render a timeline with its original syntax.
-
-```sh
-npm install -g @markwhen/mw
-mw project.mw timeline.html
-```
-
-## Bundled CLI preview
-
-The rest of this guide covers the CLI in upcoming **Ante Meridiem** and **Meridiem** desktop builds. The commands `parse`, `render`, `serve`, `convert` and `check` run without launching the app.
+The commands `parse`, `render`, `serve`, `convert` and `check` run without launching the app.
 
 All HTML output is self-contained; JavaScript and CSS are inlined with no external script requests.
 
-### Installation
+## Installation
 
-1. Install a macOS or Windows build of **Ante Meridiem** or **Meridiem** that includes the CLI.
+1. Install [Ante Meridiem](https://github.com/mark-when/antemeridiem/releases/latest) or [Meridiem](/meridiem/) 1.0.38 or later on macOS or Windows.
 2. Open the Command Palette (`Cmd+P` / `Ctrl+P`) and run **Install 'mw' command in PATH**.
+3. Open a new terminal and run `mw --version` to check which version is active.
 
 To remove it later, run **Uninstall 'mw' command in PATH** from the Command Palette.
+
+If you use desktop version 1.0.37 or earlier, the [standalone npm package](https://github.com/mark-when/mw#usage) uses its original command syntax. The examples below use the bundled CLI.
 
 ## Conventions
 
