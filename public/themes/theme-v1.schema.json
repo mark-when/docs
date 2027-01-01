@@ -1,0 +1,571 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meridiem.markwhen.com/schemas/theme-v1.json",
+  "title": "Meridiem Theme Definition",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "variants"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "variants": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "light": {
+          "$ref": "#/$defs/variant"
+        },
+        "dark": {
+          "$ref": "#/$defs/variant"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "variant": {
+      "type": "object",
+      "required": [
+        "isDark",
+        "tokens"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "isDark": {
+          "type": "boolean"
+        },
+        "tagPalette": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tokens": {
+          "type": "object",
+          "properties": {
+            "bg-primary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bg-secondary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bg-elevated": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bg-hover": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bg-active": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bg-backdrop": {
+              "type": "string",
+              "minLength": 1
+            },
+            "border-subtle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "border-default": {
+              "type": "string",
+              "minLength": 1
+            },
+            "border-strong": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ring-focus": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text-primary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text-secondary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text-muted": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text-on-accent": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-hover": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-subtle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-muted": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-border": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-50": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-100": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-200": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-300": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-400": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-500": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-600": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-700": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-800": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-900": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accent-950": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status-error": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status-error-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status-warning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status-warning-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status-success": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status-success-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status-info": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status-info-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "radius-sm": {
+              "type": "string",
+              "minLength": 1
+            },
+            "radius-md": {
+              "type": "string",
+              "minLength": 1
+            },
+            "radius-lg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shadow-sm": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shadow-md": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sidebar-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tab-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tab-active-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "toolbar-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dialog-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tab-width": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "tab-radius": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "tab-padding-y": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "tab-gap": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "tab-row-height": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "tab-row-padding-top": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "tab-row-padding-left": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "tab-row-padding-left-collapsed": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "toolbar-height": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "toolbar-padding-x": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "chrome-edge-padding": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "chrome-panel-padding": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "sidebar-row-padding-y": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "sidebar-row-padding-x": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "menu-item-padding-x": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "menu-item-padding-y": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "dialog-padding": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "button-padding-x": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "button-padding-y": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "editor-max-width": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "editor-padding-x": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "editor-gutter-gap": {
+              "type": "string",
+              "pattern": "^(?:0|(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem))$"
+            },
+            "font-ui": {
+              "type": "string",
+              "minLength": 1
+            },
+            "font-mono": {
+              "type": "string",
+              "minLength": 1
+            },
+            "font-editor": {
+              "type": "string",
+              "minLength": 1
+            },
+            "font-size-ui": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-fg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-gutter-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-gutter-fg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-cursor": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-selection": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-active-line": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-tooltip-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-tooltip-fg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-tooltip-border": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-tooltip-selected-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "editor-tooltip-selected-fg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-date": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-recurrence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-section": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-tag": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-list": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-comment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-muted": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-link": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-code-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-heading": {
+              "type": "string",
+              "minLength": 1
+            },
+            "syntax-blockquote-border": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-header-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-marker-stroke": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-marker-hover-stroke": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-weekend-fill": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-now-line": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-group-fill": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-group-stroke": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-group-text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-event-title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-event-date": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-event-bar-fill": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-event-bar-stroke": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline-percent-fill": {
+              "type": "string",
+              "minLength": 1
+            },
+            "calendar-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "calendar-grid-border": {
+              "type": "string",
+              "minLength": 1
+            },
+            "calendar-today-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "calendar-header-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "calendar-event-text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resume-bg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resume-surface": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resume-border": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resume-heading": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resume-link": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

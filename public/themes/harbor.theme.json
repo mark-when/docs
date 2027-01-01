@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "harbor",
+  "name": "Harbor",
+  "variants": {
+    "light": {
+      "isDark": false,
+      "tokens": {
+        "bg-primary": "#f6faf9",
+        "bg-secondary": "#e3efec",
+        "bg-elevated": "#ffffff",
+        "border-default": "#b9d1cc",
+        "text-primary": "#152f38",
+        "text-muted": "#4c686f",
+        "accent": "#086960",
+        "syntax-date": "#984318",
+        "syntax-section": "#086960",
+        "syntax-tag": "#37558c",
+        "timeline-now-line": "#ba5424"
+      },
+      "tagPalette": ["#08766a", "#a14c22", "#4969a4", "#83538a"]
+    },
+    "dark": {
+      "isDark": true,
+      "tokens": {
+        "bg-primary": "#10262e",
+        "bg-secondary": "#0a1c23",
+        "bg-elevated": "#19353e",
+        "border-default": "#385b61",
+        "text-primary": "#e6f3ef",
+        "text-muted": "#a4bfc1",
+        "accent": "#67dfc6",
+        "syntax-date": "#ffb381",
+        "syntax-section": "#67dfc6",
+        "syntax-tag": "#a8c9ff",
+        "timeline-now-line": "#ff965f"
+      },
+      "tagPalette": ["#67dfc6", "#ffb381", "#a8c9ff", "#e1a9e6"]
+    }
+  }
+}

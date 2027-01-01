@@ -14,7 +14,19 @@ All HTML output is self-contained; JavaScript and CSS are inlined with no extern
 
 To remove it later, run **Uninstall 'mw' command in PATH** from the Command Palette.
 
-If you use desktop version 1.0.37 or earlier, the [standalone npm package](https://github.com/mark-when/mw#usage) uses its original command syntax. The examples below use the bundled CLI.
+## Migrating from npm
+
+The standalone `@markwhen/mw` package is deprecated. Both tools use the command name `mw`. If you installed the old package globally, run `npm uninstall -g @markwhen/mw` before following the [desktop installation steps](#installation). Run `mw --help` in a new terminal and check for the `render` subcommand.
+
+**Update scripts before switching.** In the desktop CLI, `-o` names the output file. Use `--view` to select the visualization. For example, the old `-o timeline` would now write a file named `timeline`.
+
+| Legacy npm command | Desktop command |
+| --- | --- |
+| `mw project.mw -o json -d data.json` | `mw parse project.mw -o data.json` |
+| `mw project.mw -o timeline -d plan.html` | `mw render project.mw --view timeline -o plan.html` |
+| `mw serve project.mw -o calendar` | `mw serve project.mw --view calendar` |
+
+The desktop CLI accepts `--theme light` or `--theme dark`. For a named theme, a custom JSON file, or an accent override, [export HTML from the app](/meridiem/themes#share-your-colors).
 
 ## Conventions
 

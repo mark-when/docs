@@ -202,7 +202,15 @@ export default defineConfig({
             text: "Collaborative editing",
             link: "/meridiem/sharing",
           },
-          { text: "Snippets", link: "/meridiem/snippets" },
+          {
+            text: "Themes",
+            link: "/meridiem/themes",
+            items: [
+              { text: "Create a theme", link: "/meridiem/creating-themes" },
+              { text: "Theme tokens", link: "/meridiem/theme-tokens" },
+            ],
+          },
+          { text: "Editor snippets", link: "/meridiem/snippets" },
           // { text: "Commands", link: "/meridiem/commands" },
           {
             text: "Apps & API",

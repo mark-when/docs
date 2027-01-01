@@ -32,9 +32,9 @@ const downloadLink = computed(() => `https://downloads.markwhen.com/Meridiem/dar
 - Work with online and offline documents
 - [Per-document Access control](/meridiem/sharing)
 - [Document editing API and OAuth apps](/meridiem/api/)
-- Light and dark modes
+- [Light and dark themes, custom colors, and CSS snippets](./themes)
 - Incremental reparsing
-- [Snippets](/meridiem/snippets.md)
+- [Editor snippets](/meridiem/snippets.md)
 - Keymaps (VS Code, Vim, Emacs)
 - And more
 

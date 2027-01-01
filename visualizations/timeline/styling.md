@@ -19,18 +19,14 @@ The timeline visualization consists of several components that can be styled:
 
 ## Styling Precedence
 
-You can customize the styling of the timeline. The precendence of timeline styling is as follows:
+When several styles set the same property, the first match in this list wins.
 
-1. Entry defition
-2. Tag
-3. Header definition
-4. Theme (soon)
+1. The individual event or section
+2. The [tag definition](/syntax/tags#colors)
+3. The document’s `timeline.style` header
+4. The active [theme](/meridiem/themes)
 
-The timeline has a default theme that, in lieu of other styles being provided, will be used. CSS themes will eventually be supported; those would also fall into this last category of precedence.
-
-Styles defined in the header override any theme styles. Tag definitions override header styles. Individual entry definitions (those that are defined on a specific section or event) override all others.
-
-For example, if an individual event specifies its own style, it overrides any other style declaration lower on the list (tag, header, etc).
+For example, if the header sets the now line to orange, switching themes leaves it orange. Remove the header setting to use the theme’s `timeline-now-line` color again.
 
 ## Markers
 
