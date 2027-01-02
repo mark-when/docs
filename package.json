@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@markwhen/parser": "^2.0.0",
+    "@markwhen/view-client": "^2.0.0",
     "shiki": "^0.11.1"
   }
 }

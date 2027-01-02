@@ -1,9 +1,15 @@
 <script setup lang="ts">
 import ExampleButton from "./ExampleButton.vue";
-import { ref, reactive, onMounted, computed, toRaw, watchEffect } from "vue";
+import { ref, reactive, onMounted, onBeforeUnmount, computed, watch } from "vue";
+import { useData } from "vitepress";
 import { parse } from "@markwhen/parser";
 import ContentEditable from "./ContentEditable.vue";
-import { useLpc } from "./viewOrchestrator";
+import {
+  attachV2View,
+  buildDocumentState,
+  createViewTheme,
+  type EmbeddedViewBridge,
+} from "./viewOrchestrator";
 
 const ex = reactive<Record<string, string>>({
   "Basic Syntax": `2025-04-09: Single date
@@ -87,31 +93,56 @@ const ovUrl = "https://c2-dhz.pages.dev";
 const timelineFrame = ref<HTMLIFrameElement>();
 const calendarFrame = ref<HTMLIFrameElement>();
 const oneviewFrame = ref<HTMLIFrameElement>();
-const currentFrame = computed(() => {
-  if (outputSelected.value === "Timeline") return timelineFrame.value;
-  if (outputSelected.value === "Calendar") return calendarFrame.value;
-  if (outputSelected.value === "Oneview") return oneviewFrame.value;
-});
-let postRequest = (s: string, value: any) => {};
+
+const { isDark } = useData();
+const viewTheme = computed(() => createViewTheme(Boolean(isDark.value)));
+const documentState = computed(() =>
+  buildDocumentState(
+    exampleSelected.value,
+    ex[exampleSelected.value],
+    parseOutput.value,
+  ),
+);
+
+const bridges: EmbeddedViewBridge[] = [];
 
 onMounted(() => {
-  postRequest = useLpc(currentFrame).postRequest;
-  postRequest("markwhenState", toRaw(state.value));
-  document.getElementById("timelineFrame")?.addEventListener("load", () => {
-    postRequest("markwhenState", toRaw(state.value));
-  });
+  const getDocument = () => documentState.value;
+  const getTheme = () => viewTheme.value;
+
+  if (timelineFrame.value) {
+    bridges.push(
+      attachV2View(timelineFrame.value, timelineUrl, getDocument, getTheme),
+    );
+  }
+  if (calendarFrame.value) {
+    bridges.push(
+      attachV2View(calendarFrame.value, calendarUrl, getDocument, getTheme),
+    );
+  }
+  if (oneviewFrame.value) {
+    bridges.push(
+      attachV2View(oneviewFrame.value, ovUrl, getDocument, getTheme),
+    );
+  }
 });
 
-const state = computed(() => {
-  return {
-    rawText: ex[exampleSelected.value],
-    parsed: parseOutput.value,
-    transformed: parseOutput.value.events,
-  };
+watch(documentState, (doc) => {
+  for (const bridge of bridges) {
+    bridge.pushDocument(doc);
+  }
 });
-watchEffect(() => {
-  let a = currentFrame.value;
-  postRequest("markwhenState", toRaw(state.value));
+
+watch(viewTheme, (theme) => {
+  for (const bridge of bridges) {
+    bridge.pushTheme(theme);
+  }
+});
+
+onBeforeUnmount(() => {
+  while (bridges.length > 0) {
+    bridges.pop()?.close();
+  }
 });
 </script>
 
